@@ -20,6 +20,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.crafting.Recipe;
@@ -27,6 +28,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -110,6 +112,10 @@ public class ObjectRegistries<T> implements Supplier<T> {
         return this.id;
     }
 
+    public static Identifier coloredId(Identifier id, DyeColor color) {
+        return Identifier.fromNamespaceAndPath(id.getNamespace(), color.getName() + "_"+ id.getPath());
+    }
+
     protected boolean matches(Registry<?> r) {
         return this.registry == r;
     }
@@ -119,14 +125,14 @@ public class ObjectRegistries<T> implements Supplier<T> {
      * */
 
     public static <T extends Block> ObjectRegistries<T> registerBlock(Identifier id, Function<BlockBehaviour.Properties, T> function) {
-        return new BlockRegistries<>(BuiltInRegistries.BLOCK, id, ()-> {
+        return new BlockRegistry<>(BuiltInRegistries.BLOCK, id, ()-> {
                 return function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)));
         },
            t-> new BlockItem(t, new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id))));
     }
 
     public static <T extends Block> ObjectRegistries<T> registerBlockWithoutItem(Identifier id, Function<BlockBehaviour.Properties, T> function) {
-        return new BlockRegistries<>(BuiltInRegistries.BLOCK, id,()-> {
+        return new BlockRegistry<>(BuiltInRegistries.BLOCK, id,()-> {
             return function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)));
         }, blockItem -> null);
     }
@@ -247,6 +253,35 @@ public class ObjectRegistries<T> implements Supplier<T> {
         return new HolderRegistry<>(BuiltInRegistries.POTION,id,supplier);
     }
 
+
+    public static <T extends Item> ColorCollection<ObjectRegistries<T>> registerColoredItems(
+            Identifier baseId,
+            BiFunction<DyeColor, Item.Properties, T> factory,
+            Supplier<Item.Properties> properties) {
+
+        return ColorCollection.VALUES.map(color ->
+                registerItem(coloredId(baseId, color),
+                        props -> factory.apply(color, props),
+                        properties));
+    }
+
+    public static <T extends Block> ColorCollection<ObjectRegistries<T>> registerColoredBlocks(
+            Identifier baseId,
+            BiFunction<DyeColor, BlockBehaviour.Properties, T> factory) {
+
+        return ColorCollection.VALUES.map(color ->
+                registerBlock(coloredId(baseId, color),
+                        props -> factory.apply(color, props)));
+    }
+
+    public static <T extends Block> ColorCollection<ObjectRegistries<T>> registerColoredBlocksWithoutItem(
+            Identifier baseId,
+            BiFunction<DyeColor, BlockBehaviour.Properties, T> factory) {
+
+        return ColorCollection.VALUES.map(color ->
+                registerBlockWithoutItem(coloredId(baseId, color),
+                        props -> factory.apply(color, props)));
+    }
 
     //REGISTRATION HANDLER
     //Fabric Side
