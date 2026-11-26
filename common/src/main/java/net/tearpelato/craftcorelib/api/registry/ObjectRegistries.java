@@ -253,34 +253,21 @@ public class ObjectRegistries<T> implements Supplier<T> {
         return new HolderRegistry<>(BuiltInRegistries.POTION,id,supplier);
     }
 
-
-    public static <T extends Item> ColorCollection<ObjectRegistries<T>> registerColoredItems(
-            Identifier baseId,
-            BiFunction<DyeColor, Item.Properties, T> factory,
-            Supplier<Item.Properties> properties) {
-
+    /**
+     * Registries for coloured objects using the new Colour API minecraft implemented
+     * */
+    public static <T extends Item> ColorCollection<ObjectRegistries<T>> registerColoredItems(Identifier baseId, BiFunction<DyeColor, Item.Properties, T> factory, Supplier<Item.Properties> properties) {
         return ColorCollection.VALUES.map(color ->
-                registerItem(coloredId(baseId, color),
-                        props -> factory.apply(color, props),
-                        properties));
+                registerItem(coloredId(baseId, color), props -> factory.apply(color, props), properties));
     }
 
-    public static <T extends Block> ColorCollection<ObjectRegistries<T>> registerColoredBlocks(
-            Identifier baseId,
-            BiFunction<DyeColor, BlockBehaviour.Properties, T> factory) {
-
+    public static <T extends Block> ColorCollection<ObjectRegistries<T>> registerColoredBlocks(Identifier baseId, BiFunction<DyeColor, BlockBehaviour.Properties, T> factory) {
         return ColorCollection.VALUES.map(color ->
-                registerBlock(coloredId(baseId, color),
-                        props -> factory.apply(color, props)));
+                registerBlock(coloredId(baseId, color), props -> factory.apply(color, props)));
     }
 
-    public static <T extends Block> ColorCollection<ObjectRegistries<T>> registerColoredBlocksWithoutItem(
-            Identifier baseId,
-            BiFunction<DyeColor, BlockBehaviour.Properties, T> factory) {
-
-        return ColorCollection.VALUES.map(color ->
-                registerBlockWithoutItem(coloredId(baseId, color),
-                        props -> factory.apply(color, props)));
+    public static <T extends Block> ColorCollection<ObjectRegistries<T>> registerColoredBlocksWithoutItem(Identifier baseId, BiFunction<DyeColor, BlockBehaviour.Properties, T> factory) {
+        return ColorCollection.VALUES.map(color -> registerBlockWithoutItem(coloredId(baseId, color), props -> factory.apply(color, props)));
     }
 
     //REGISTRATION HANDLER
