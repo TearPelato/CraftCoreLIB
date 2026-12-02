@@ -67,6 +67,14 @@ public class Configs {
 - Network Creation
 - Network Registration
 - Custom Packet handling
+  
+## What's coming next
+- Custom config screen
+  Creating a custom config screen but it will support the lib native config system to expand in the future to a general config menu for all the mods that     has configs.
+- Registries rework:
+  Reworking the system to be able to registry everythiing without calling ObejctRegistries.createAll(....) so you only need to call an INIT method
+- Config registries improvement: 
+  I'd like to make the system a bit easier and make the method works wihtout the static{} builder  
 
 
 ## And much more coming soon!!
