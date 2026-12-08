@@ -70,6 +70,11 @@ public final class ConfigBuilder {
         return add(key, ConfigEntry.Kind.STRING, def, null, null, v -> v instanceof String);
     }
 
+    public ConfigValue<Float> defineFloat(String key, float def, float min, float max) {
+        checkRange(key, def, min, max);
+        return add(key,ConfigEntry.Kind.FLOAT, def, min, max, v -> v instanceof Float f && f >= min && f <= max);
+    }
+
     public <E extends Enum<E>> ConfigValue<E> defineEnum(String key, E def) {
         return add(key, ConfigEntry.Kind.ENUM, def, null, null, v -> v instanceof Enum<?>);
     }
