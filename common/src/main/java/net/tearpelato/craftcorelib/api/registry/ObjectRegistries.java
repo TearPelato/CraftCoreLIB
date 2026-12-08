@@ -55,10 +55,14 @@ public class ObjectRegistries<T> implements Supplier<T> {
 
 
     public ObjectRegistries(Registry<? super T> registry, Identifier id, Supplier<T> supplier) {
+        this(registry, id, supplier, true);
+    }
+
+    protected ObjectRegistries(Registry<? super T> registry, Identifier id, Supplier<T> supplier, boolean track) {
         this.id = id;
         this.supplier = supplier;
         this.registry = registry;
-        track(this);
+        if (track) track(this);
     }
 
     private static void track(ObjectRegistries<?> entry) {
