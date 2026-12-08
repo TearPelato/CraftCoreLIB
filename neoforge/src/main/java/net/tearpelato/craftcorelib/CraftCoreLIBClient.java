@@ -26,8 +26,8 @@ public class CraftCoreLIBClient {
 
     @SubscribeEvent
     public static void onContainerRender(ScreenEvent.Render.Background event) {
-        ScreenRenderEvent.AFTER_RENDER_BACKGROUND.post().render(event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick());
-        ScreenRenderEvent.BEFORE_RENDER_BACKGROUND.post().render(event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick());
+        ScreenRenderEvent.AFTER_RENDER_BACKGROUND.post().render(event.getScreen(), event.getGuiGraphics());
+        ScreenRenderEvent.BEFORE_RENDER_BACKGROUND.post().render(event.getScreen(), event.getGuiGraphics());
     }
 
     @SubscribeEvent
