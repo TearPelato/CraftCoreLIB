@@ -117,13 +117,13 @@ publishing {
     publications {
         register('mavenJava', MavenPublication) {
             from components.java
-            artifactId base.archivesName.get()
-            version = "${version}"
+            artifactId = "${mod_id}-${project.name}-${minecraft_version}"
+            version = "${mod_version}"
         }
     }
     repositories {
         maven {
-            url = uri("${project.projectDir}/repo")
+            url = uri("${rootProject.projectDir}/repo")
         }
     }
 }
