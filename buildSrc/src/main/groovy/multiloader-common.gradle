@@ -1,7 +1,11 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
+    id 'idea'
 }
+
+version = mod_version
+group = mod_group_id
 
 base {
     archivesName = "${mod_id}-${project.name}-${minecraft_version}"
@@ -86,8 +90,8 @@ jar {
 }
 
 processResources {
-    var expandProps = ['version'                      : version,
-                       'group'                        : project.group, //Else we target the task's group.
+    var expandProps = ['mod_version'                  : mod_version,
+                       'mod_group_id'                 : project.group, //Else we target the task's group.
                        'minecraft_version'            : minecraft_version,
                        'minecraft_version_range'      : minecraft_version_range,
                        'fabric_version'               : fabric_version,
@@ -112,13 +116,13 @@ publishing {
     publications {
         register('mavenJava', MavenPublication) {
             from components.java
-            artifactId base.archivesName.get()
-            version = "${version}"
+            artifactId = "${mod_id}-${project.name}-${minecraft_version}"
+            version = "${mod_version}"
         }
     }
     repositories {
         maven {
-            url = uri("${project.projectDir}/repo")
+            url = uri("${rootProject.projectDir}/repo")
         }
     }
 }
