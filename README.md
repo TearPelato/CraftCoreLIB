@@ -17,7 +17,31 @@ public static final ObjectRegistries<Block> MY_CUSTOM_BLOCK = ObjectRegistries.r
 public static final ObjectRegistries<Item> MY_ITEM = ObjectRegistries.registerItem(ResourceLocation.fromNamespaceAndPath("mod_id", "my_cool_block"),
 ()-> new Item(new Item.Properties());
 ```
-and many more registries covering menus, blockentities creativetabs and more!!
+
+```
+public class ModCreativeTabs {
+//CreativeTab register example
+
+  public static final ObjectRegistries<CreativeModeTab> MY_CREATIVE_TAB = ObjectRegistries.registerCreativeTab(ResourceLocation.fromNamespaceAndPath("your_id","my_tab"),
+  ()->  CreativeModeTab.builder(CreativeModeTab.Row.TOP, 1)
+                        .title(Component.translatable("tab.my_tab"))
+                        .icon(() -> new ItemStack(Blocks.OAK_LOG))
+                        .displayItem((parameters,output)->{
+                          output.accept(Blocks.OAK_POLANKS);
+
+
+        })
+    .build());
+
+//This method needs to be called on the mod initializer class
+public static void init() {}
+
+}
+
+
+```
+
+and many more registries covering menus, blockentities, entities, recipes and more!!
 
 ## Config System
 Dedicated Config System built in to work perfectly on cross-platform:
@@ -67,6 +91,15 @@ public class Configs {
 - Network Creation
 - Network Registration
 - Custom Packet handling
+  
+## What's coming next
+- Custom config screen
+  Creating a custom config screen but it will support the lib native config system to expand in the future to a general config menu for all the mods that     has configs.
+- Registries rework:
+  Reworking the system to be able to registry everythiing without calling ObejctRegistries.createAll(....) so you only need to call an INIT method
+- Config registries improvement: 
+  I'd like to make the system a bit easier and make the method works wihtout the static{} builder  
 
 
-## And much more coming soon!!
+## Support
+For any issue, request or coding/modding help feel free to open an issue on github or join the [Discord Server](https://discord.gg/335vcPRg)
