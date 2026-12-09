@@ -1,4 +1,2 @@
 # Changes
-- Fixed client registries not working
-- Added missing entity renderer util register
-- Simplified ObjectRegistries calls
+- Fixed neoforge fatal crash when opening a menu

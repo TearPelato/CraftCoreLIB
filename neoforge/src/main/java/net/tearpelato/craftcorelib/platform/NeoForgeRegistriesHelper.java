@@ -2,8 +2,10 @@ package net.tearpelato.craftcorelib.platform;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -38,6 +40,11 @@ public class NeoForgeRegistriesHelper implements IRegistriesHelper {
 
     @Override
     public void openMenuData(ServerPlayer player, MenuProvider provider, BlockPos pos) {
-        player.openMenu(provider);
+        player.openMenu(new SimpleMenuProvider(provider, provider.getDisplayName()){
+            @Override
+            public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                buffer.writeBlockPos(pos);
+            }
+        });
     }
 }
