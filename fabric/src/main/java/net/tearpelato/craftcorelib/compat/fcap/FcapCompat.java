@@ -1,7 +1,7 @@
 package net.tearpelato.craftcorelib.compat.fcap;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.tearpelato.craftcorelib.api.config.*;
 
@@ -68,8 +68,8 @@ public class FcapCompat {
     private static ModConfig.Type toModConfigType(ConfigType type) {
         return switch (type) {
             case CLIENT -> ModConfig.Type.CLIENT;
-            case SERVER -> ModConfig.Type.SERVER;
-            case COMMON -> ModConfig.Type.COMMON;
+            case SERVER -> ModConfig.Type.SYNCED;
+            case COMMON -> ModConfig.Type.LOCAL;
         };
     }
 }

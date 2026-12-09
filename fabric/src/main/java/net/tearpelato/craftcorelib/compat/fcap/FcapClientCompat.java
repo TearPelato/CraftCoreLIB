@@ -1,7 +1,7 @@
 package net.tearpelato.craftcorelib.compat.fcap;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 
 public class FcapClientCompat {
     public static void registerScreen(String modId) {

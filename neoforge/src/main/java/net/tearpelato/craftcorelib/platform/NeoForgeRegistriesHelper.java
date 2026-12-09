@@ -38,6 +38,6 @@ public class NeoForgeRegistriesHelper implements IRegistriesHelper {
 
     @Override
     public void openMenuData(ServerPlayer player, MenuProvider provider, BlockPos pos) {
-        player.openMenu(provider, buf-> buf.writeBlockPos(pos));
+        player.openMenu(provider);
     }
 }
