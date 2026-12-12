@@ -11,6 +11,6 @@ public class Craftcorelib implements ModInitializer {
     @Override
     public void onInitialize() {
         Network.setSender(new FabricNetworkSender());
-        NetworkBuilder.flush(new FabricNetworkRegistrar());
+        NetworkBuilder.bind(new FabricNetworkRegistrar());
     }
 }

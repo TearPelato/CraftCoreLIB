@@ -7,6 +7,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.HandlerThread;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.tearpelato.craftcorelib.api.event.screen.ScreenRenderEvent;
 import net.tearpelato.craftcorelib.api.network.Network;
 import net.tearpelato.craftcorelib.api.network.NetworkBuilder;
@@ -43,9 +45,10 @@ public class CraftCoreLIBClient {
 
     @SubscribeEvent
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        Network.setSender(new NeoForgeNetworkSender());
-        var registrar = new NeoForgeNetworkRegistrar(event.registrar(NetworkBuilder.NETWORK_VERSION));
-        NetworkBuilder.flush(registrar);
+        PayloadRegistrar reg = event.registrar(NetworkBuilder.networkVersion())
+                .executesOn(HandlerThread.MAIN);
+        NetworkBuilder.bind(new NeoForgeNetworkRegistrar(reg));
+        NetworkBuilder.close();
     }
 
 

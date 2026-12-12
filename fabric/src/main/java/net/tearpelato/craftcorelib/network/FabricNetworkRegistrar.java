@@ -1,7 +1,6 @@
 package net.tearpelato.craftcorelib.network;
 
 import net.fabricmc.api.EnvType;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
@@ -23,35 +22,16 @@ public class FabricNetworkRegistrar implements NetworkRegistrar {
             @Nullable PayloadHandler<T> clientHandler,
             @Nullable PayloadHandler<T> serverHandler
     ) {
-        switch (direction) {
-            case C2S -> {
-                PayloadTypeRegistry.playC2S().register(type, codec);
-                ServerPlayNetworking.registerGlobalReceiver(type, (payload, context) ->
-                        serverHandler.handle(payload, new FabricServerContext(context)));
-            }
-            case S2C -> {
-                PayloadTypeRegistry.playS2C().register(type, codec);
-                registerClientReceiver(type, clientHandler);
-            }
-            case BOTH -> {
-                PayloadTypeRegistry.playC2S().register(type, codec);
-                PayloadTypeRegistry.playS2C().register(type, codec);
+        if (direction != NetworkDirection.S2C) PayloadTypeRegistry.playC2S().register(type, codec);
+        if (direction != NetworkDirection.C2S) PayloadTypeRegistry.playS2C().register(type, codec);
 
-                ServerPlayNetworking.registerGlobalReceiver(type, (payload, context) ->
-                        serverHandler.handle(payload, new FabricServerContext(context)));
-
-                registerClientReceiver(type, clientHandler);
-            }
+        if (serverHandler != null) {
+            ServerPlayNetworking.registerGlobalReceiver(type, (payload, context) ->
+                    serverHandler.handle(payload, new FabricServerContext(context)));
         }
-    }
-
-    private static <T extends CustomPacketPayload> void registerClientReceiver(
-            CustomPacketPayload.Type<T> type,
-            PayloadHandler<T> handler
-    ) {
-        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
-            ClientPlayNetworking.registerGlobalReceiver(type, (payload, context) ->
-                    handler.handle(payload, new FabricClientContext(context)));
+        if (clientHandler != null
+                && FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
+            FabricClientNetwork.registerReceiver(type, clientHandler);
         }
     }
 }
