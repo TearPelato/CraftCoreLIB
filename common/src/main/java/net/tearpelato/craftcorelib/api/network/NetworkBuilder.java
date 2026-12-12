@@ -3,88 +3,81 @@ package net.tearpelato.craftcorelib.api.network;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.function.Consumer;
 
 public final class NetworkBuilder<T extends CustomPacketPayload> {
 
-    private static final List<PendingRegistration<?>> PENDING = new ArrayList<>();
-    public static String NETWORK_VERSION = "1";
+    private static final Object LOCK = new Object();
+    private static final List<Consumer<NetworkRegistrar>> PENDING = new ArrayList<>();
+    private static final Set<ResourceLocation> IDS = new HashSet<>();
+    private static @Nullable NetworkRegistrar registrar;
+    private static boolean closed;
+    private static String networkVersion = "1";
 
-    public static void flush(NetworkRegistrar registrar) {
-        for (PendingRegistration<?> pending : PENDING) {
-            pending.register(registrar);
+    public static void setNetworkVersion(String version) {
+        synchronized (LOCK) { networkVersion = version; }
+    }
+
+    public static String networkVersion() {
+        synchronized (LOCK) { return networkVersion; }
+    }
+
+    @ApiStatus.Internal
+    public static void bind(NetworkRegistrar r) {
+        synchronized (LOCK) {
+            registrar = r;
+            PENDING.forEach(a -> a.accept(r));
+            PENDING.clear();
         }
-        PENDING.clear();
+    }
+
+    @ApiStatus.Internal
+    public static void close() {
+        synchronized (LOCK) { closed = true; registrar = null; }
     }
 
     private final CustomPacketPayload.Type<T> type;
     private final StreamCodec<? super RegistryFriendlyByteBuf, T> codec;
-
     private @Nullable PayloadHandler<T> clientHandler;
     private @Nullable PayloadHandler<T> serverHandler;
-    private NetworkDirection direction = NetworkDirection.BOTH;
 
-    private NetworkBuilder(
-            CustomPacketPayload.Type<T> type,
-            StreamCodec<? super RegistryFriendlyByteBuf, T> codec
-    ) {
+    private NetworkBuilder(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
         this.type = type;
         this.codec = codec;
     }
 
     public static <T extends CustomPacketPayload> NetworkBuilder<T> create(
-            CustomPacketPayload.Type<T> type,
-            StreamCodec<? super RegistryFriendlyByteBuf, T> codec
-    ) {
+            CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
         return new NetworkBuilder<>(type, codec);
     }
 
-    public static void setNetworkVersion(String version) {
-        NETWORK_VERSION = version;
-    }
-
-    public NetworkBuilder<T> handleServer(PayloadHandler<T> handler) {
-        this.serverHandler = handler;
-        return this;
-    }
-
-    public NetworkBuilder<T> handleClient(PayloadHandler<T> handler) {
-        this.clientHandler = handler;
-        return this;
-    }
-
-    public NetworkBuilder<T> direction(NetworkDirection direction) {
-        this.direction = direction;
-        return this;
-    }
+    public NetworkBuilder<T> handleServer(PayloadHandler<T> handler) { this.serverHandler = handler; return this; }
+    public NetworkBuilder<T> handleClient(PayloadHandler<T> handler) { this.clientHandler = handler; return this; }
 
     public void register() {
-        if (direction == NetworkDirection.C2S && serverHandler == null) {
-            throw new IllegalStateException("C2S packet requires handleServer(): " + type.id());
-        }
-        if (direction == NetworkDirection.S2C && clientHandler == null) {
-            throw new IllegalStateException("S2C packet requires handleClient(): " + type.id());
-        }
-        if (direction == NetworkDirection.BOTH && (clientHandler == null || serverHandler == null)) {
-            throw new IllegalStateException("BOTH packet requires both handleServer() and handleClient(): " + type.id());
-        }
+        final NetworkDirection direction;
+        if (clientHandler != null && serverHandler != null) direction = NetworkDirection.BOTH;
+        else if (serverHandler != null) direction = NetworkDirection.C2S;
+        else if (clientHandler != null) direction = NetworkDirection.S2C;
+        else throw new IllegalStateException("Packet needs at least one handler: " + type.id());
 
-        PENDING.add(new PendingRegistration<>(type, codec, direction, clientHandler, serverHandler));
-    }
+        final PayloadHandler<T> c = clientHandler, s = serverHandler;
+        Consumer<NetworkRegistrar> action = r -> r.register(type, codec, direction, c, s);
 
-
-    private record PendingRegistration<T extends CustomPacketPayload>(
-            CustomPacketPayload.Type<T> type,
-            StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
-            NetworkDirection direction,
-            @Nullable PayloadHandler<T> clientHandler,
-            @Nullable PayloadHandler<T> serverHandler
-    ) {
-        void register(NetworkRegistrar registrar) {
-            registrar.register(type, codec, direction, clientHandler, serverHandler);
+        synchronized (LOCK) {
+            if (!IDS.add(type.id())) throw new IllegalStateException("Duplicate packet id: " + type.id());
+            if (closed) throw new IllegalStateException(
+                    "Too late to register " + type.id() + ": register packets in the mod constructor / initializer");
+            if (registrar != null) action.accept(registrar);
+            else PENDING.add(action);
         }
     }
 }

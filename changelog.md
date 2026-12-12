@@ -1,5 +1,6 @@
+# Fixes
+- Fixed fabric screen events rendering incorrectly on some cases
+
 # Changes
-- Added float support for configs
-- Added the enw release system
-- Updated dev env and stability
-- Compatibility fix
+- Reworked Network system -> BuiltIn new network system with brand new API and corrected several network problems
+- New infos on README file on  [GitHub](https://github.com/TearPelato/CraftCoreLIB/blob/master/README.md)

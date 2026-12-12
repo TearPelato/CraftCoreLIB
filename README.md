@@ -88,11 +88,74 @@ public class Configs {
 
 ```
 ## Built-In Network builder
-- Network Creation
-- Network Registration
-- Custom Packet handling
+### 1. Initialize the Network
+NeoForge
+
+```
+@Mod(MyMod.MOD_ID)
+public class MyMod {
+
+  public MyMod(IEventBus) {
+    NetworkBuilder.setNetworkVersion("1"); // optional, If skipped the default version is 1
+    NeoForgeNetwork.init(modEventBus);
+    MyModNetwork.registerPackets();
+  }
+
+}
+
+```
+Fabric
+```
+public class MyMod implements ModInitializer {
+
+  @Override
+  public void onInitialize() {
+    NetworkBuilder.setNetworkVersion("1"); // optional, If skipped the default version is 1
+    FabricNetwork.init();
+    MyModNetwork.registerPackets();
   
-## What's coming next
+  }
+
+}
+
+```
+
+### 2. Creating a custom packet
+```
+public record SyncPacket(int value) implements CustomPacketPayload {
+
+    public static final Type<SyncPacket> TYPE =
+            new Type<>(ResourceLocation.fromNamespaceAndPath("mymod", "sync"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncPacket> CODEC =
+            StreamCodec.composite(ByteBufCodecs.VAR_INT, SyncPacket::value, SyncPacket::new);
+
+    @Override
+    public Type<SyncPacket> type() {
+        return TYPE;
+    }
+}
+  ```
+### 3. Create the common register
+For Multiloader create a common network register class that will be called on loader-side register.
+
+```
+public final class MyModNetwork {
+    private MyModNetwork() {}
+
+    public static void registerPackets() {
+        NetworkBuilder.create(SyncPacket.TYPE, SyncPacket.CODEC)
+                .handleServer((packet, ctx) -> ctx.enqueue(() -> {
+                    ServerPlayer player = ctx.serverPlayer();
+                    // handle on the server
+                }))
+                .handleClient(ClientPackets::onSync)
+                .register();
+    }
+}
+```
+
+# What's coming next
 - Custom config screen
   Creating a custom config screen but it will support the lib native config system to expand in the future to a general config menu for all the mods that     has configs.
 - Registries rework:
