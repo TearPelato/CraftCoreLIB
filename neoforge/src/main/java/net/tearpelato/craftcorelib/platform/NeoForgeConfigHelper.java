@@ -40,7 +40,7 @@ public class NeoForgeConfigHelper implements IConfigHelper {
 
         container.registerConfig(toModConfigType(spec.type()), b.build());
 
-        if (FMLEnvironment.getDist() == Dist.CLIENT && SCREEN_REGISTERED.add(spec.modId())) {
+        if (FMLEnvironment.dist == Dist.CLIENT && SCREEN_REGISTERED.add(spec.modId())) {
             NeoForgeClientConfig.registerScreen(container);
         }
     }
@@ -62,6 +62,7 @@ public class NeoForgeConfigHelper implements IConfigHelper {
             case STRING  -> b.define(key, (String) def);
             case ENUM    -> b.defineEnum(key, (Enum) def);
             case GENERIC -> b.define(key, def, e.validator());
+            case FLOAT   -> b.defineInRange(key, (float) def, (float) e.min(), (float) e.max());
         };
     }
 

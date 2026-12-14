@@ -4,8 +4,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ContainerScreenEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.HandlerThread;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.tearpelato.craftcorelib.api.event.screen.ScreenRenderEvent;
 import net.tearpelato.craftcorelib.api.network.Network;
 import net.tearpelato.craftcorelib.api.network.NetworkBuilder;
@@ -25,9 +28,9 @@ public class CraftCoreLIBClient {
     }
 
     @SubscribeEvent
-    public static void onContainerRender(ScreenEvent.Render.Background event) {
-        ScreenRenderEvent.AFTER_RENDER_BACKGROUND.post().render(event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick());
-        ScreenRenderEvent.BEFORE_RENDER_BACKGROUND.post().render(event.getScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY(), event.getPartialTick());
+    public static void onContainerRender(ContainerScreenEvent.Render.Background event) {
+        ScreenRenderEvent.AFTER_RENDER_BACKGROUND.post().render(event.getContainerScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY());
+        ScreenRenderEvent.BEFORE_RENDER_BACKGROUND.post().render(event.getContainerScreen(), event.getGuiGraphics(), event.getMouseX(), event.getMouseY());
     }
 
     @SubscribeEvent
@@ -42,9 +45,10 @@ public class CraftCoreLIBClient {
 
     @SubscribeEvent
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        Network.setSender(new NeoForgeNetworkSender());
-        var registrar = new NeoForgeNetworkRegistrar(event.registrar(NetworkBuilder.NETWORK_VERSION));
-        NetworkBuilder.flush(registrar);
+        PayloadRegistrar reg = event.registrar(NetworkBuilder.networkVersion())
+                .executesOn(HandlerThread.MAIN);
+        NetworkBuilder.bind(new NeoForgeNetworkRegistrar(reg));
+        NetworkBuilder.close();
     }
 
 
