@@ -34,8 +34,8 @@ public final class FabricNetwork {
                     CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
                     NetworkDirection dir, @Nullable PayloadHandler<T> client, @Nullable PayloadHandler<T> server) {
 
-                if (dir != NetworkDirection.S2C) PayloadTypeRegistry.playC2S().register(type, codec);
-                if (dir != NetworkDirection.C2S) PayloadTypeRegistry.playS2C().register(type, codec);
+                if (dir != NetworkDirection.S2C) PayloadTypeRegistry.serverboundPlay().register(type, codec);
+                if (dir != NetworkDirection.C2S) PayloadTypeRegistry.clientboundPlay().register(type, codec);
 
                 if (server != null) {
                     ServerPlayNetworking.registerGlobalReceiver(type, (payload, ctx) -> server.handle(payload, new ServerCtx(ctx)));

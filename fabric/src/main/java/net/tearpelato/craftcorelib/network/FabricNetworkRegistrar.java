@@ -22,8 +22,8 @@ public class FabricNetworkRegistrar implements NetworkRegistrar {
             @Nullable PayloadHandler<T> clientHandler,
             @Nullable PayloadHandler<T> serverHandler
     ) {
-        if (direction != NetworkDirection.S2C) PayloadTypeRegistry.playC2S().register(type, codec);
-        if (direction != NetworkDirection.C2S) PayloadTypeRegistry.playS2C().register(type, codec);
+        if (direction != NetworkDirection.S2C) PayloadTypeRegistry.serverboundPlay().register(type, codec);
+        if (direction != NetworkDirection.C2S) PayloadTypeRegistry.clientboundPlay().register(type, codec);
 
         if (serverHandler != null) {
             ServerPlayNetworking.registerGlobalReceiver(type, (payload, context) ->

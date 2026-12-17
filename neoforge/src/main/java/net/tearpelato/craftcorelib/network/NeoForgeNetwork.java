@@ -9,7 +9,6 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.DirectionalPayloadHandler;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.neoforged.neoforge.network.registration.HandlerThread;
@@ -26,7 +25,7 @@ public final class NeoForgeNetwork {
         Network.setSender(new Network.Sender() {
             @Override
             public void sendToServer(CustomPacketPayload payload) {
-                PacketDistributor.sendToServer(payload);
+                PacketDistributor.sendToAllPlayers(payload);
             }
             @Override
             public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
@@ -48,7 +47,13 @@ public final class NeoForgeNetwork {
                 switch (dir) {
                     case C2S -> reg.playToServer(type, codec, s);
                     case S2C -> reg.playToClient(type, codec, c);
-                    case BOTH -> reg.playBidirectional(type, codec, new DirectionalPayloadHandler<>(c, s));
+                    case BOTH -> reg.playBidirectional(type, codec, (payload,ctx)-> {
+                        if (ctx.flow() == PacketFlow.SERVERBOUND) {
+                            s.handle(payload, ctx);
+                        } else {
+                            c.handle(payload, ctx);
+                        }
+                    });
                 }
             }
         });

@@ -23,6 +23,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -120,9 +121,9 @@ public class ObjectRegistries<T> implements Supplier<T> {
 
     public static <T extends Block> ObjectRegistries<T> registerBlock(Identifier id, Function<BlockBehaviour.Properties, T> function) {
         return new BlockRegistries<>(BuiltInRegistries.BLOCK, id, ()-> {
-                return function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)));
+            return function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)));
         },
-           t-> new BlockItem(t, new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id))));
+                t-> new BlockItem(t, new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id))));
     }
 
     public static <T extends Block> ObjectRegistries<T> registerBlockWithoutItem(Identifier id, Function<BlockBehaviour.Properties, T> function) {
@@ -245,6 +246,10 @@ public class ObjectRegistries<T> implements Supplier<T> {
 
     public static HolderRegistry<Potion> registerPotion(Identifier id, Supplier<Potion> supplier) {
         return new HolderRegistry<>(BuiltInRegistries.POTION,id,supplier);
+    }
+
+    public static HolderRegistry<RecipeBookCategory> registerRecipeBookCategory(Identifier id) {
+        return new HolderRegistry<>(BuiltInRegistries.RECIPE_BOOK_CATEGORY,id, RecipeBookCategory::new);
     }
 
 

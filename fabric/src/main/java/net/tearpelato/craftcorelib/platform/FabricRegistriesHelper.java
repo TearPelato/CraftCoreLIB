@@ -1,16 +1,16 @@
 package net.tearpelato.craftcorelib.platform;
 
 import io.netty.buffer.Unpooled;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -43,7 +43,7 @@ public class FabricRegistriesHelper implements IRegistriesHelper {
 
     @Override
     public <T extends AbstractContainerMenu> MenuType<T> createMenuData(TriFunction<Integer, Inventory, FriendlyByteBuf, T> function) {
-        return new ExtendedScreenHandlerType<T, BlockPos>(
+        return new ExtendedMenuType<>(
                 (syncId, inventory, pos) -> {
                     FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
                     buf.writeBlockPos(pos);
@@ -54,7 +54,7 @@ public class FabricRegistriesHelper implements IRegistriesHelper {
     }
 
     @Override
-    public <T> void registerEntityDataSerializer(ResourceLocation id, EntityDataSerializer<T> serializer) {
+    public <T> void registerEntityDataSerializer(Identifier id, EntityDataSerializer<T> serializer) {
         EntityDataSerializers.registerSerializer(serializer);
     }
 
@@ -65,7 +65,7 @@ public class FabricRegistriesHelper implements IRegistriesHelper {
 
     @Override
     public void openMenuData(ServerPlayer player, MenuProvider provider, BlockPos pos) {
-        player.openMenu(new ExtendedScreenHandlerFactory<BlockPos>() {
+        player.openMenu(new ExtendedMenuProvider<BlockPos>() {
             @Override
             public @Nullable AbstractContainerMenu createMenu(int i, Inventory inventory, Player player) {
                 return provider.createMenu(i, inventory, player);

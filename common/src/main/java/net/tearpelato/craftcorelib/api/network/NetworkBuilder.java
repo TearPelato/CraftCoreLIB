@@ -3,7 +3,7 @@ package net.tearpelato.craftcorelib.api.network;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,7 +17,7 @@ public final class NetworkBuilder<T extends CustomPacketPayload> {
 
     private static final Object LOCK = new Object();
     private static final List<Consumer<NetworkRegistrar>> PENDING = new ArrayList<>();
-    private static final Set<ResourceLocation> IDS = new HashSet<>();
+    private static final Set<Identifier> IDS = new HashSet<>();
     private static @Nullable NetworkRegistrar registrar;
     private static boolean closed;
     private static String networkVersion = "1";
