@@ -24,6 +24,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -268,6 +269,10 @@ public class ObjectRegistries<T> implements Supplier<T> {
 
     public static <T extends Block> ColorCollection<ObjectRegistries<T>> registerColoredBlocksWithoutItem(Identifier baseId, BiFunction<DyeColor, BlockBehaviour.Properties, T> factory) {
         return ColorCollection.VALUES.map(color -> registerBlockWithoutItem(coloredId(baseId, color), props -> factory.apply(color, props)));
+    }
+
+    public static HolderRegistry<RecipeBookCategory> registerRecipeBookCategory(Identifier id) {
+        return new HolderRegistry<>(BuiltInRegistries.RECIPE_BOOK_CATEGORY,id,RecipeBookCategory::new);
     }
 
     //REGISTRATION HANDLER
