@@ -10,6 +10,7 @@ neoForge {
     if (at.exists()) {
         accessTransformers.add(at.absolutePath)
     }
+
 }
 
 dependencies {

@@ -11,7 +11,7 @@ public class EntityDataSerializersRegistry<T> extends ObjectRegistries<EntityDat
     public EntityDataSerializersRegistry(Identifier id, Supplier<EntityDataSerializer<T>> supplier) {
         super(null, id, supplier);
     }
-    
+
     @Override
     protected boolean matches(Registry<?> r) {
         return r == Services.REGISTRIES.entityDataSerializerRegistry();
