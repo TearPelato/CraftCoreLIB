@@ -10,6 +10,7 @@ neoForge {
     if (at.exists()) {
         accessTransformers.add(at.absolutePath)
     }
+
     runs {
         configureEach {
             systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
@@ -34,6 +35,7 @@ neoForge {
 
 dependencies {
 
+    implementation "curse.maven:framework-549225:7964506"
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }

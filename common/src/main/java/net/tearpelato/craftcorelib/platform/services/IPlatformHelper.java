@@ -1,7 +1,5 @@
 package net.tearpelato.craftcorelib.platform.services;
 
-import net.minecraft.resources.Identifier;
-
 public interface IPlatformHelper {
 
     String getPlatformName();
