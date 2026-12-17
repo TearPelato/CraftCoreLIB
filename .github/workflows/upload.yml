@@ -27,7 +27,7 @@ on:
 
 jobs:
   call-shared-workflow:
-    uses: TearPelato/LIUKRAST/.github/workflows/publish.yml@main
+    uses: LIUKRAST/LIUKRAST/.github/workflows/publish.yml@main
     with:
       major_release: ${{ inputs.major_release }}
       curseforge: ${{ inputs.curseforge }}
@@ -36,4 +36,14 @@ jobs:
       discord: ${{ inputs.discord }}
     permissions:
       contents: write
-    secrets: inherit
+    secrets:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_KEY: ${{ secrets.SSH_KEY }}
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      DISCORD_ROLE: ${{ secrets.DISCORD_ROLE }}
+      DISCORD_MAJOR_ROLE: ${{ secrets.DISCORD_MAJOR_ROLE }}
+      DISCORD_NAME: ${{ secrets.DISCORD_NAME }}
+      DISCORD_AVATAR: ${{ secrets.DISCORD_AVATAR }}

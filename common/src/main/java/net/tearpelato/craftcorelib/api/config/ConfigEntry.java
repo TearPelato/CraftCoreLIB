@@ -15,6 +15,7 @@ public record ConfigEntry<T>(
         DOUBLE,
         STRING,
         ENUM,
-        GENERIC
+        GENERIC,
+        FLOAT
     }
 }

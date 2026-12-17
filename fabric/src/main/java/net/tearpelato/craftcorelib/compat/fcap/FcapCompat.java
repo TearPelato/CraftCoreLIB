@@ -32,7 +32,7 @@ public class FcapCompat {
             }
         }
 
-        ConfigRegistry.INSTANCE.register(spec.modId(), toModConfigType(spec.type()), b.build());
+       ConfigRegistry.INSTANCE.register(spec.modId(), toModConfigType(spec.type()), b.build());
 
         if (client && SCREEN_REGISTERED.add(spec.modId())) {
             FcapClientCompat.registerScreen(spec.modId());
@@ -56,6 +56,7 @@ public class FcapCompat {
             case STRING  -> b.define(key, (String) def);
             case ENUM    -> b.defineEnum(key, (Enum) def);
             case GENERIC -> b.define(key, def, e.validator());
+            case FLOAT     -> b.defineInRange(key, (float) def, (float) e.min(), (float) e.max());
         };
     }
 

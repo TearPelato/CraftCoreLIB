@@ -62,6 +62,7 @@ public class NeoForgeConfigHelper implements IConfigHelper {
             case STRING  -> b.define(key, (String) def);
             case ENUM    -> b.defineEnum(key, (Enum) def);
             case GENERIC -> b.define(key, def, e.validator());
+            case FLOAT   -> b.defineInRange(key, (float) def, (float) e.min(), (float) e.max());
         };
     }
 

@@ -9,12 +9,12 @@ import net.minecraft.world.level.block.Block;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-public class BlockRegistries<T extends Block, E extends BlockItem> extends ObjectRegistries<T> {
+public class BlockRegistry<T extends Block, E extends BlockItem> extends ObjectRegistries<T> {
 
     protected final Function<T, E> function;
     protected E intance;
 
-    public BlockRegistries(Registry<? super T> registry, Identifier id, Supplier<T> supplier, Function<T, E> function) {
+    public BlockRegistry(Registry<? super T> registry, Identifier id, Supplier<T> supplier, Function<T, E> function) {
         super(registry, id, supplier);
         this.function = function;
     }
