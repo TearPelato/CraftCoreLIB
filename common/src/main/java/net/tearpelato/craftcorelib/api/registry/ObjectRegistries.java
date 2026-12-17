@@ -34,11 +34,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+import net.minecraft.world.level.levelgen.material.condition.MaterialCondition;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.tearpelato.craftcorelib.platform.Services;
 import org.apache.commons.lang3.function.TriFunction;
@@ -242,12 +242,12 @@ public class ObjectRegistries<T> implements Supplier<T> {
         return new HolderRegistry<>(BuiltInRegistries.MOB_EFFECT,id, effect);
     }
 
-    public static ObjectRegistries<Feature<?>> registerFeature(Identifier id, Supplier<Feature<?>> supplier) {
-        return new ObjectRegistries<>(BuiltInRegistries.FEATURE,id,supplier);
+    public static ObjectRegistries<MapCodec<? extends Feature>> registerFeature(Identifier id, Supplier<MapCodec<? extends Feature>> supplier) {
+        return new ObjectRegistries<>(BuiltInRegistries.FEATURE_TYPE,id,supplier);
     }
 
-    public static ObjectRegistries<MapCodec<? extends SurfaceRules.ConditionSource>> registerMaterialCondition(Identifier id, MapCodec<? extends SurfaceRules.ConditionSource> codec) {
-        return new ObjectRegistries<>(BuiltInRegistries.MATERIAL_CONDITION,id,()->codec);
+    public static ObjectRegistries<MapCodec<? extends MaterialCondition>> registerMaterialCondition(Identifier id, MapCodec<? extends MaterialCondition> codec) {
+        return new ObjectRegistries<>(BuiltInRegistries.MATERIAL_CONDITION_TYPE,id,()->codec);
     }
 
     public static HolderRegistry<Potion> registerPotion(Identifier id, Supplier<Potion> supplier) {
