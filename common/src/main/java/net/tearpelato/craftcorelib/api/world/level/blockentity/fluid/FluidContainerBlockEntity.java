@@ -58,7 +58,7 @@ public abstract class FluidContainerBlockEntity extends BlockEntity {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
-    public void clear() {
+    public void drain() {
         setFluid(Fluids.EMPTY, 0);
     }
 
