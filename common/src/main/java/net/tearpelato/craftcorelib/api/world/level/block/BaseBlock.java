@@ -1,0 +1,36 @@
+package net.tearpelato.craftcorelib.api.world.level.block;
+
+import com.google.common.collect.ImmutableList;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.Map;
+
+public abstract class BaseBlock extends Block {
+    protected final Map<BlockState, VoxelShape> shapes;
+
+    public BaseBlock(Properties properties)
+    {
+        super(properties);
+        this.shapes = this.generateShapes(this.getStateDefinition().getPossibleStates());
+    }
+
+    protected abstract Map<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states);
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context)
+    {
+        return this.shapes.get(state);
+    }
+
+    @Override
+    protected boolean isPathfindable(BlockState state, PathComputationType type)
+    {
+        return false;
+    }
+}
