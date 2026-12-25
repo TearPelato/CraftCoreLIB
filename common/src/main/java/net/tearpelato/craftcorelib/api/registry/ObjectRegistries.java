@@ -58,7 +58,7 @@ public class ObjectRegistries<T> implements Supplier<T> {
     protected final Identifier id;
     protected final Supplier<T> supplier;
     protected final Registry<? super T> registry;
-    private ResourceKey<? super T> key;
+    private ResourceKey<T> key;
     public T instance;
 
 
@@ -88,7 +88,7 @@ public class ObjectRegistries<T> implements Supplier<T> {
             );
         }
 
-        this.key = ResourceKey.create(this.registry.key(), this.id);
+        this.key = (ResourceKey<T>) ResourceKey.create(this.registry.key(), this.id);
         this.instance = this.registerEntry();
         this.register();
 
@@ -105,7 +105,7 @@ public class ObjectRegistries<T> implements Supplier<T> {
 
     protected void register() {}
 
-    public ResourceKey<? super T> getKey() {
+    public ResourceKey<T> getKey() {
         return this.key;
     }
 

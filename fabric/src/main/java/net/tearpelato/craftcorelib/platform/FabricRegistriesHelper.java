@@ -4,12 +4,12 @@ import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataSerializer;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -55,7 +55,7 @@ public class FabricRegistriesHelper implements IRegistriesHelper {
 
     @Override
     public <T> void registerEntityDataSerializer(Identifier id, EntityDataSerializer<T> serializer) {
-        EntityDataSerializers.registerSerializer(serializer);
+        FabricEntityDataRegistry.register(id,serializer);
     }
 
     @Override
