@@ -1,6 +1,6 @@
 # Additions
 - Added drain method
-- Added BlockEntity utils class
+- Added Blocks and BlockEntities utils class
 
 # Fixes
 - Fixed crash on certain servers

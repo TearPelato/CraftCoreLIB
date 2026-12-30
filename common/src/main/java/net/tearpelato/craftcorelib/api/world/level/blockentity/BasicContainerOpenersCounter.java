@@ -6,8 +6,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class BasicContainerOpenersCounter extends ContainerOpenersCounter
-{
+public class BasicContainerOpenersCounter extends ContainerOpenersCounter {
     private final BasicLootBlockEntity blockEntity;
 
     public BasicContainerOpenersCounter(BasicLootBlockEntity blockEntity)

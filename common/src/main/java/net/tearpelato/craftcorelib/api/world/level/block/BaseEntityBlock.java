@@ -1,11 +1,10 @@
-package net.tearpelato.craftcorelib.api.world.level.blockentity;
+package net.tearpelato.craftcorelib.api.world.level.block;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,11 +18,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-public abstract class CoreBlockEntity extends BaseEntityBlock {
+public abstract class BaseEntityBlock extends net.minecraft.world.level.block.BaseEntityBlock {
 
     protected final Map<BlockState, VoxelShape> shapes;
 
-    public CoreBlockEntity(Properties properties)
+    public BaseEntityBlock(Properties properties)
     {
         super(properties);
         this.shapes = this.generateShapes(this.getStateDefinition().getPossibleStates());
@@ -63,6 +62,6 @@ public abstract class CoreBlockEntity extends BaseEntityBlock {
     @Nullable
     public static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTicker(BlockEntityType<A> first, BlockEntityType<E> second, BlockEntityTicker<? super E> ticker)
     {
-        return BaseEntityBlock.createTickerHelper(first, second, ticker);
+        return net.minecraft.world.level.block.BaseEntityBlock.createTickerHelper(first, second, ticker);
     }
 }
