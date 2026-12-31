@@ -5,20 +5,20 @@ A Built-In library to cross-platform projects.
 ObjectRegistries is the class providing all the utils for registries. 
 How to use:
 
-```
+```java
 // Custom Block
 // Replace the modid and the blockname with your own
 public static final ObjectRegistries<Block> MY_CUSTOM_BLOCK = ObjectRegistries.registerBlock(ResourceLocation.fromNamespaceAndPath("mod_id", "my_cool_block"),
   ()-> new Block(BlockBehaviour.Properties.of()));
 ```
 
-```
+```java
 //Custom Item
 public static final ObjectRegistries<Item> MY_ITEM = ObjectRegistries.registerItem(ResourceLocation.fromNamespaceAndPath("mod_id", "my_cool_block"),
 ()-> new Item(new Item.Properties());
 ```
 
-```
+```java
 public class ModCreativeTabs {
 //CreativeTab register example
 
@@ -51,7 +51,7 @@ Dedicated Config System built in to work perfectly on cross-platform:
 
 How To use:
 
-```
+```java
 public class Configs {
 
     //Configs declarations -> all the configs you have must be declared here
@@ -91,7 +91,7 @@ public class Configs {
 ### 1. Initialize the Network
 NeoForge
 
-```
+```java
 @Mod(MyMod.MOD_ID)
 public class MyMod {
 
@@ -105,7 +105,7 @@ public class MyMod {
 
 ```
 Fabric
-```
+```java
 public class MyMod implements ModInitializer {
 
   @Override
@@ -121,7 +121,7 @@ public class MyMod implements ModInitializer {
 ```
 
 ### 2. Creating a custom packet
-```
+```java
 public record SyncPacket(int value) implements CustomPacketPayload {
 
     public static final Type<SyncPacket> TYPE =
@@ -139,7 +139,7 @@ public record SyncPacket(int value) implements CustomPacketPayload {
 ### 3. Create the common register
 For Multiloader create a common network register class that will be called on loader-side register.
 
-```
+```java
 public final class MyModNetwork {
     private MyModNetwork() {}
 
